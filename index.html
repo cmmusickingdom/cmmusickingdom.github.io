@@ -107,7 +107,7 @@
   });
 })();
 </script>
-</head>
+<style>.cm-dynamic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}.cm-dynamic-grid h3{margin:0 0 12px}.cm-dynamic-grid .btn{font-size:13px;min-height:38px;padding:8px 12px}.cm-cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:14px}.cm-added{margin-top:24px}.cm-added[hidden],#cm-announcement[hidden]{display:none!important}#cm-announcement{margin:24px auto 0;border:1px solid var(--gold);white-space:pre-wrap}#cm-announcement p{margin:4px 0 0}</style></head>
 <body>
 <header>
 <nav aria-label="Principal" class="wrap nav">
@@ -124,7 +124,7 @@
 </div>
 </nav>
 </header>
-<main id="inicio">
+<main id="inicio"><div class="wrap card" id="cm-announcement" hidden><strong>Novedades · CM Music Kingdom</strong><p></p></div>
 <section class="hero">
 <div class="wrap hero-grid">
 <div>
@@ -164,6 +164,7 @@
 <p class="note">Explora mi discografía en el reproductor oficial de Spotify. Para escuchar la versión completa, abre Spotify si el reproductor solo ofrece una vista previa.</p>
 <iframe id="cm-spotify-player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" height="352" loading="lazy" src="https://open.spotify.com/embed/artist/45RV73RF06CMXG55sA6gru?utm_source=generator" title="Música de Carlitos M. en Spotify"></iframe>
 </div>
+<div class="cm-added" id="cm-releases" hidden></div>
 </div>
 </section>
 <section id="videos">
@@ -187,6 +188,7 @@
 <p style="margin-bottom:0"><a href="https://youtu.be/umeXpayyme0" rel="noopener noreferrer" style="text-decoration:underline" target="_blank">Ver también en YouTube ↗</a></p>
 </div>
 </div>
+<div class="cm-added" id="cm-videos" hidden></div>
 </div>
 </section>
 <section id="artista">
@@ -221,6 +223,7 @@
 <div class="wrap">
 <div class="section-head"><div><p class="eyebrow">04 / Servicios profesionales</p><h2>Mezcla y mastering</h2></div></div>
 <div class="card"><h3 style="margin-top:0">CM Music Kingdom · Logic Pro y Universal Audio LUNA</h3><p>Mezcla vocal, mezcla musical, afinación, edición de audio y mastering para artistas independientes. Trabajemos juntos para mejorar el sonido de tu música.</p><div class="buttons"><a class="btn primary" href="https://es.fiverr.com/carlitos_m_42/and-master-your-vocals-and-song-for-a-clean-polished-sound" rel="noopener noreferrer" target="_blank">Contratar en Fiverr ↗</a><a class="btn" href="mailto:cmmusickingdom@gmail.com">Consultar por correo</a></div></div>
+<div class="cm-added" id="cm-services" hidden></div>
 </div>
 </section>
 <section>
@@ -389,5 +392,31 @@
   setTimeout(function () { if (!spotifyReady) restoreSpotify(); }, 12000);
 })();
 </script>
-</body>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-lite.js";
+const app=initializeApp({"apiKey": "AIzaSyDJRIAucErYxgWgfP6RPwXIvLbJSRZFVWU", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"});
+const ref=doc(getFirestore(app),'public','site');
+const safeURL=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
+const safeImage=v=>typeof v==='string'&&/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<=220000?v:safeURL(v);
+const defaults={headline:'música con propósito.',intro:'Bienvenidos a CM Music Kingdom. Descubre mi música, mis videos y un mensaje de fe, esperanza y transformación.',announcement:'',serviceTitle:'CM Music Kingdom · Logic Pro y Universal Audio LUNA',serviceText:'Mezcla vocal, mezcla musical, afinación, edición de audio y mastering para artistas independientes. Trabajemos juntos para mejorar el sonido de tu música.',banner:'',logo:'',releases:[],videos:[],services:[]};
+
+const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
+function link(label,url){const valid=safeURL(url);if(!valid)return null;const a=make('a',label+' ↗','btn');a.href=valid;a.target='_blank';a.rel='noopener noreferrer';return a}
+function group(id,title,items,build){if(!Array.isArray(items)||!items.length)return;const area=document.getElementById(id);const h=make('h3',title);const grid=make('div','','cm-dynamic-grid');for(const item of items.slice(0,50)){if(item&&typeof item.title==='string'&&item.title.trim())grid.append(build(item))}if(grid.childElementCount){area.append(h,grid);area.hidden=false}}
+function replaceImage(selector,value){const url=safeImage(value);if(!url)return;for(const img of document.querySelectorAll(selector)){const old=img.src;img.addEventListener('error',()=>{img.src=old},{once:true});img.src=url}}
+try{const snap=await getDoc(ref);if(snap.exists()){
+const d=snap.data();
+if(typeof d.headline==='string'&&d.headline.trim()){const h=document.querySelector('.hero h1');h.replaceChildren(make('em','CM Music Kingdom'),make('br'),document.createTextNode(d.headline))}
+if(typeof d.intro==='string'&&d.intro.trim())document.querySelector('.hero .lead').textContent=d.intro;
+if(typeof d.announcement==='string'&&d.announcement.trim()){const e=document.getElementById('cm-announcement');e.querySelector('p').textContent=d.announcement;e.hidden=false}
+if(typeof d.serviceTitle==='string'&&d.serviceTitle.trim())document.querySelector('#servicios .card h3').textContent=d.serviceTitle;
+if(typeof d.serviceText==='string'&&d.serviceText.trim())document.querySelector('#servicios .card p').textContent=d.serviceText;
+replaceImage('.hero-card img',d.banner);replaceImage('.brand img,.about-logo img,#contacto img',d.logo);
+group('cm-releases','Lanzamientos destacados',d.releases,item=>{const c=make('article','','card');const cover=safeURL(item.cover);if(cover){const img=make('img');img.src=cover;img.alt='Portada de '+item.title;img.loading='lazy';img.className='cm-cover';c.append(img)}c.append(make('h3',item.title));const b=make('div','','buttons');for(const [k,label] of [['spotify','Spotify'],['apple','Apple Music'],['amazon','Amazon Music'],['deezer','Deezer'],['tidal','TIDAL'],['youtube','YouTube Music']]){const a=link(label,item[k]);if(a)b.append(a)}c.append(b);return c});
+group('cm-videos','Más videos musicales',d.videos,item=>{const c=make('article','','card');c.append(make('h3',item.title));const a=link('Ver video',item.url);if(a)c.append(a);return c});
+group('cm-services','Servicios y tarifas',d.services,item=>{const c=make('article','','card');c.append(make('h3',item.title));if(item.price)c.append(make('strong',String(item.price)));if(item.description)c.append(make('p',String(item.description)));const a=link('Solicitar servicio',item.url);if(a)c.append(a);return c});
+}}catch(e){console.warn('CM Music: se conserva el contenido original.',e.code||e.message)}
+
+</script></body>
 </html>
