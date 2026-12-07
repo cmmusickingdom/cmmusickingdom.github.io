@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CM Music Kingdom | Admin</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --gold: #d4af37;
+  --bg: #090909;
+  --panel: #151515;
+  --border: #3c3220;
+  --muted: #aaaaaa;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 26px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(120deg,#111,#241e10);
+  text-align: center;
+}
+h1 {
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin: 0;
+}
+h2,h3 { color: var(--gold); }
+.subtitle {
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.login {
+  max-width: 450px;
+  margin: 70px auto;
+  text-align: center;
+}
+button,select {
+  padding: 12px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button {
+  background: linear-gradient(135deg,#f3d77b,#b38a24);
+  color: #111;
+}
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+select {
+  background: #151515;
+  color: #fff;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 16px;
+}
+.number {
+  font-size: 40px;
+  font-weight: bold;
+  color: var(--gold);
+  margin-top: 15px;
+}
+.label { color: var(--muted); font-size: 14px; }
+.live { color: #54dc89; }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+#account {
+  flex: 1;
+  overflow-wrap: anywhere;
+  color: var(--gold);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+td,th {
+  padding: 12px 6px;
+  border-bottom: 1px solid #303030;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+td:last-child { text-align: right; }
+small { color: var(--muted); }
+.chart {
+  width: 100%;
+  min-height: 150px;
+}
+#status {
+  color: #e8c76d;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>CM MUSIC KINGDOM</h1>
+  <p class="subtitle">ADMINISTRATIVE DASHBOARD</p>
+</header>
+
+<main>
+
+<section id="login" class="panel login">
+  <div style="font-size:48px">🔐</div>
+  <h2>Acceso administrativo</h2>
+  <p>Inicia sesión con tu cuenta autorizada de Google.</p>
+  <button id="loginBtn" disabled>
+    Iniciar sesión con Google
+  </button>
+</section>
+
+<p id="status" role="status"></p>
+
+<section id="dashboard" hidden>
+
+<div class="toolbar">
+  <span id="account"></span>
+  <button id="refreshBtn">Actualizar</button>
+  <button id="logoutBtn">Cerrar sesión</button>
+</div>
+
+<div class="grid">
+
+  <div class="panel">
+    <div class="live">● EN TIEMPO REAL</div>
+    <div class="number" id="realtime">—</div>
+    <small>Usuarios activos últimos 30 minutos</small>
+  </div>
+
+  <div class="panel">
+    <div class="label">USUARIOS DE HOY</div>
+    <div class="number" id="today">—</div>
+  </div>
+
+  <div class="panel">
+    <div class="label">ÚLTIMOS 7 DÍAS</div>
+    <div class="number" id="week">—</div>
+  </div>
+
+  <div class="panel">
+    <div class="label">ÚLTIMOS 30 DÍAS</div>
+    <div class="number" id="month">—</div>
+  </div>
+
+</div>
+
+<div class="panel">
+  <h2>Tráfico de visitantes</h2>
+  <svg id="chart" class="chart"
+       viewBox="0 0 640 220"
+       role="img"
+       aria-label="Gráfica de usuarios diarios">
+  </svg>
+  <small>Usuarios por día durante los últimos 30 días.</small>
+</div>
+
+<div class="toolbar">
+  <label for="period">Período de estadísticas:</label>
+  <select id="period">
+    <option value="today">Hoy</option>
+    <option value="6daysAgo">Últimos 7 días</option>
+    <option value="29daysAgo" selected>Últimos 30 días</option>
+  </select>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <h3>🌎 Países</h3>
+    <table><tbody id="countries"></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h3>📍 Ciudades</h3>
+    <table><tbody id="cities"></tbody></table>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>🎵 Plataformas musicales y Fiverr</h2>
+  <table>
+    <thead>
+      <tr><th>Plataforma</th><th>Clics</th></tr>
+    </thead>
+    <tbody id="platforms"></tbody>
+  </table>
+  <p><small>Enlaces externos registrados por Google Analytics. No incluye reproducciones internas de los reproductores.</small></p>
+</div>
+
+<small id="updated"></small>
+
+</section>
+
+</main>
+
+<footer>
+  CM Music Kingdom · Administrative Dashboard
+</footer>
+
+<script>
+
+const CLIENT_ID =
+"8711243681-re42mb4a8q2fsp9tk25u30bun5ai05lo.apps.googleusercontent.com";
+
+const PROPERTY_ID = "567638974";
+const ADMIN_EMAIL = "cmmusickingdom@gmail.com";
+
+const SCOPES = [
+  "openid",
+  "https://www.googleapis.com/auth/userinfo.email",
+  "https://www.googleapis.com/auth/analytics.readonly"
+].join(" ");
+
+let tokenClient;
+let accessToken = null;
+let expiresAt = 0;
+let liveTimer;
+let sessionTimer;
+let generation = 0;
+let busy = false;
+
+const $ = id => document.getElementById(id);
+
+function setStatus(message) {
+  $("status").textContent = message;
+}
+
+function googleLoaded() {
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: SCOPES,
+    hint: ADMIN_EMAIL,
+    callback: authorize,
+    error_callback: () => {
+      setStatus("No se completó el inicio de sesión.");
+      $("loginBtn").disabled = false;
+    }
+  });
+
+  $("loginBtn").disabled = false;
+}
+
+$("loginBtn").onclick = () => {
+  setStatus("");
+  $("loginBtn").disabled = true;
+  tokenClient.requestAccessToken({
+    prompt: "select_account"
+  });
+};
+
+async function authorize(response) {
+  try {
+    if (response.error || !response.access_token) {
+      throw new Error(response.error || "Acceso no autorizado.");
+    }
+
+    accessToken = response.access_token;
+    expiresAt = Date.now() +
+      Number(response.expires_in || 3600) * 1000;
+
+    const version = ++generation;
+
+    const res = await fetch(
+      "https://openidconnect.googleapis.com/v1/userinfo",
+      {
+        headers: {
+          Authorization: "Bearer " + accessToken
+        },
+        cache: "no-store"
+      }
+    );
+
+    if (!res.ok) {
+      throw new Error("No se pudo verificar la cuenta.");
+    }
+
+    const user = await res.json();
+
+    if (version !== generation) return;
+
+    if (!user.email_verified ||
+        String(user.email).toLowerCase() !== ADMIN_EMAIL) {
+      throw new Error("Esta cuenta no está autorizada.");
+    }
+
+    $("account").textContent = user.email;
+    $("login").hidden = true;
+    $("dashboard").hidden = false;
+
+    clearInterval(liveTimer);
+    clearTimeout(sessionTimer);
+
+    sessionTimer = setTimeout(() => {
+      logout(false);
+      setStatus("La sesión expiró. Inicia sesión nuevamente.");
+    }, Math.max(0, expiresAt - Date.now()));
+
+    await refreshAll();
+
+    if (accessToken && version === generation) {
+      liveTimer = setInterval(refreshRealtime, 60000);
+    }
+
+  } catch (error) {
+    logout();
+    setStatus(error.message);
+  }
+}
+
+async function api(method, body) {
+  if (!accessToken || Date.now() >= expiresAt) {
+    throw new Error("Tu sesión expiró.");
+  }
+
+  const version = generation;
+
+  const response = await fetch(
+    `https://analyticsdata.googleapis.com/v1beta/properties/${PROPERTY_ID}:${method}`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + accessToken,
+        "Content-Type": "application/json"
+      },
+      cache: "no-store",
+      body: JSON.stringify(body)
+    }
+  );
+
+  if (version !== generation) {
+    throw new Error("Sesión cerrada.");
+  }
+
+  if (response.status === 401) {
+    logout(false);
+    throw new Error("Sesión expirada. Vuelve a iniciar sesión.");
+  }
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      data.error?.message || "Error consultando Analytics."
+    );
+  }
+
+  return data;
+}
+
+function report(startDate, dimensions = [], metric = "activeUsers", extra = {}) {
+  return api("runReport", {
+    dateRanges: [{startDate, endDate: "today"}],
+    dimensions: dimensions.map(name => ({name})),
+    metrics: [{name: metric}],
+    ...extra
+  });
+}
+
+const format = n => Number(n).toLocaleString("es-PR");
+
+function setNumber(id, data) {
+  $(id).textContent = format(
+    data.rows?.[0]?.metricValues?.[0]?.value || 0
+  );
+}
+
+async function refreshRealtime() {
+  if (!accessToken) return;
+
+  try {
+    const data = await api("runRealtimeReport", {
+      metrics: [{name: "activeUsers"}]
+    });
+
+    setNumber("realtime", data);
+
+  } catch (error) {
+    setStatus(error.message);
+  }
+}
+
+function addRow(table, name, value) {
+  const tr = document.createElement("tr");
+  const a = document.createElement("td");
+  const b = document.createElement("td");
+
+  a.textContent = name;
+  b.textContent = value;
+  tr.append(a,b);
+  table.appendChild(tr);
+}
+
+function renderTable(id, data) {
+  const table = $(id);
+  table.replaceChildren();
+
+  if (!data.rows?.length) {
+    addRow(table,"Sin datos registrados","—");
+    return;
+  }
+
+  for (const row of data.rows) {
+    addRow(
+      table,
+      row.dimensionValues.map(v => v.value).join(", "),
+      format(row.metricValues[0].value)
+    );
+  }
+}
+
+function drawChart(data) {
+  const chart = $("chart");
+  chart.replaceChildren();
+
+  const ns = "http://www.w3.org/2000/svg";
+
+  function element(name, attrs, text) {
+    const node = document.createElementNS(ns,name);
+
+    for (const [key,value] of Object.entries(attrs)) {
+      node.setAttribute(key,value);
+    }
+
+    if (text !== undefined) node.textContent = text;
+    chart.appendChild(node);
+  }
+
+  const rows = data.rows || [];
+
+  if (!rows.length) {
+    element("text",{
+      x:320,y:100,fill:"#aaa",
+      "text-anchor":"middle"
+    },"Sin datos registrados");
+    return;
+  }
+
+  const values = rows.map(
+    r => Number(r.metricValues[0].value)
+  );
+
+  const max = Math.max(...values,1);
+  const left = 40;
+  const bottom = 180;
+  const width = 580;
+  const height = 155;
+  const step = width / values.length;
+
+  for (let i=0;i<=4;i++) {
+    const y = bottom-height*i/4;
+
+    element("line",{
+      x1:left,y1:y,x2:620,y2:y,
+      stroke:"#333","stroke-dasharray":"4 4"
+    });
+
+    element("text",{
+      x:30,y:y+4,fill:"#aaa",
+      "font-size":10,"text-anchor":"end"
+    },Math.round(max*i/4));
+  }
+
+  values.forEach((value,i) => {
+    const h = value/max*height;
+    const x = left+i*step+2;
+
+    element("rect",{
+      x,y:bottom-h,
+      width:Math.max(1,step-4),
+      height:h,
+      rx:3,
+      fill:"#d4af37"
+    });
+  });
+
+  const first = rows[0].dimensionValues[0].value;
+  const last = rows[rows.length-1].dimensionValues[0].value;
+  const dateLabel = s => s.slice(6,8)+"/"+s.slice(4,6);
+
+  element("text",{
+    x:40,y:205,fill:"#aaa","font-size":12
+  },dateLabel(first));
+
+  element("text",{
+    x:620,y:205,fill:"#aaa",
+    "font-size":12,"text-anchor":"end"
+  },dateLabel(last));
+}
+
+const platformDomains = {
+  "Spotify": ["spotify.com","spotify.link"],
+  "YouTube": ["youtube.com","youtu.be"],
+  "Apple Music": ["music.apple.com"],
+  "Amazon Music": ["music.amazon.com"],
+  "Deezer": ["deezer.com"],
+  "TIDAL": ["tidal.com"],
+  "Fiverr": ["fiverr.com","fiverr.me"]
+};
+
+function renderPlatforms(data) {
+  const table = $("platforms");
+  table.replaceChildren();
+
+  const counts = Object.fromEntries(
+    Object.keys(platformDomains).map(name => [name,0])
+  );
+
+  for (const row of data.rows || []) {
+    try {
+      const host = new URL(
+        row.dimensionValues[0].value
+      ).hostname.toLowerCase();
+
+      for (const [name,domains] of Object.entries(platformDomains)) {
+        if (domains.some(d => host === d ||
+            host.endsWith("." + d))) {
+          counts[name] += Number(row.metricValues[0].value);
+        }
+      }
+    } catch (_) {}
+  }
+
+  for (const [name,count] of Object.entries(counts)) {
+    addRow(table,name,format(count));
+  }
+}
+
+async function refreshDetails() {
+  const start = $("period").value;
+
+  const order = {
+    orderBys: [{
+      metric: {metricName:"activeUsers"},
+      desc:true
+    }],
+    limit:15
+  };
+
+  const results = await Promise.allSettled([
+    report(start,["country"],"activeUsers",order),
+    report(start,["city","country"],"activeUsers",order),
+    report(start,["linkUrl"],"eventCount",{
+      limit:10000,
+      dimensionFilter:{
+        filter:{
+          fieldName:"eventName",
+          stringFilter:{
+            matchType:"EXACT",
+            value:"click"
+          }
+        }
+      }
+    })
+  ]);
+
+  const handlers = [
+    d => renderTable("countries",d),
+    d => renderTable("cities",d),
+    renderPlatforms
+  ];
+
+  const ids = ["countries","cities","platforms"];
+
+  results.forEach((result,i) => {
+    if (result.status === "fulfilled") {
+      handlers[i](result.value);
+    } else {
+      $(ids[i]).replaceChildren();
+      addRow($(ids[i]),"No disponible","—");
+      setStatus(result.reason.message);
+    }
+  });
+}
+
+async function refreshAll() {
+  if (!accessToken || busy) return;
+
+  busy = true;
+  const version = generation;
+
+  $("refreshBtn").disabled = true;
+  $("period").disabled = true;
+
+  setStatus("Consultando estadísticas...");
+
+  try {
+    const data = await Promise.all([
+      report("today"),
+      report("6daysAgo"),
+      report("29daysAgo"),
+      report("29daysAgo",["date"],"activeUsers",{
+        orderBys:[{
+          dimension:{dimensionName:"date"}
+        }],
+        limit:31
+      })
+    ]);
+
+    if (version !== generation) return;
+
+    setNumber("today",data[0]);
+    setNumber("week",data[1]);
+    setNumber("month",data[2]);
+    drawChart(data[3]);
+
+    setStatus("");
+
+    await Promise.all([
+      refreshRealtime(),
+      refreshDetails()
+    ]);
+
+    if (version === generation) {
+      $("updated").textContent =
+        "Última actualización: " +
+        new Date().toLocaleString("es-PR");
+    }
+
+  } catch (error) {
+    setStatus(error.message);
+
+  } finally {
+    busy = false;
+    $("refreshBtn").disabled = false;
+    $("period").disabled = false;
+  }
+}
+
+function logout(revoke = true) {
+  const previousToken = accessToken;
+
+  generation++;
+  accessToken = null;
+  expiresAt = 0;
+
+  clearInterval(liveTimer);
+  clearTimeout(sessionTimer);
+
+  $("dashboard").hidden = true;
+  $("login").hidden = false;
+  $("loginBtn").disabled = false;
+
+  for (const id of ["today","week","month","realtime"]) {
+    $(id).textContent = "—";
+  }
+
+  for (const id of ["countries","cities","platforms","chart"]) {
+    $(id).replaceChildren();
+  }
+
+  $("account").textContent = "";
+  $("updated").textContent = "";
+  setStatus("");
+
+  if (previousToken && revoke && window.google) {
+    google.accounts.oauth2.revoke(previousToken,()=>{});
+  }
+}
+
+$("logoutBtn").onclick = () => logout();
+$("refreshBtn").onclick = refreshAll;
+$("period").onchange = refreshAll;
+
+</script>
+
+<script
+  src="https://accounts.google.com/gsi/client"
+  onload="googleLoaded()"
+  onerror="setStatus('No se pudo cargar el servicio de Google.')"
+  async defer>
+</script>
+
+</body>
+</html>
