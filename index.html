@@ -2,7 +2,7 @@
 
 <html lang="es">
 <head>
-<script>if(location.hash === '#admin') location.replace('./admin.html'); window.addEventListener('hashchange',function(){if(location.hash === '#admin') location.replace('./admin.html');});</script>
+
 
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -111,6 +111,23 @@
 <style>
 #cm-contact-form{display:grid;gap:15px;margin-top:12px}#cm-contact-form label{display:block;font-size:14px;font-weight:700;color:var(--gold2);margin-bottom:6px}#cm-contact-form input:not([type=checkbox]),#cm-contact-form select,#cm-contact-form textarea{display:block;width:100%;min-width:0;background:#100f0d;color:var(--ink);border:1px solid #615039;border-radius:10px;padding:12px;font:inherit;color-scheme:dark}#cm-contact-form textarea{resize:vertical;min-height:130px}#cm-contact-form input:focus-visible,#cm-contact-form select:focus-visible,#cm-contact-form textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}#cm-contact-form .btn{font:inherit;font-weight:800;cursor:pointer;width:100%}#cm-contact-form .btn:disabled{opacity:.6;cursor:wait;transform:none}#cm-contact-form .cm-form-note{font-size:13px;margin:0}#cm-contact-form .cm-form-note a{text-decoration:underline;color:var(--gold2)}#cm-form-status{margin:0;font-size:14px;white-space:pre-wrap}#cm-form-status:empty{display:none}#cm-form-status[data-state=success]{color:#a9e3b7}#cm-form-status[data-state=error]{color:#ffc1b9}#contacto .contact-box{align-items:start}#contacto .contact-panel{justify-content:flex-start}.cm-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 </style>
+<style>
+#cm-admin-button[hidden],#cm-admin-dialog [hidden]{display:none!important}
+#cm-admin-button{font:inherit;font-weight:800;min-height:36px;padding:6px 12px;cursor:pointer}
+#cm-admin-dialog{width:min(1200px,calc(100% - 24px));max-width:none;max-height:94vh;border:1px solid var(--gold);border-radius:16px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 20px 80px #000b}
+#cm-admin-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+#cm-admin-dialog .cm-admin-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+#cm-admin-dialog h2{font:700 18px system-ui;margin:0;color:var(--gold2)}
+#cm-admin-dialog button{cursor:pointer;font:inherit;font-weight:700;min-height:40px;padding:8px 12px}
+#cm-admin-dialog button:disabled{opacity:.5;cursor:wait}
+#cm-admin-login{padding:24px;max-width:600px;margin:auto}
+#cm-admin-status{padding:0 18px;color:var(--muted);font-size:14px;margin:10px 0}
+#cm-admin-tools{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#cm-admin-tools .btn{min-height:40px;padding:8px 12px;font-size:14px}
+#cm-admin-frame{display:block;width:100%;height:68vh;height:68dvh;min-height:260px;border:0;background:var(--bg)}
+@media(max-width:600px){#cm-admin-dialog{width:calc(100% - 12px);max-height:96vh}#cm-admin-dialog .cm-admin-top{padding:10px}#cm-admin-frame{height:62vh;height:62dvh}}
+</style>
+<meta name="cm-release" content="V4">
 </head>
 <body>
 <header>
@@ -125,6 +142,7 @@
 <a href="#artista">Artista</a>
 <a href="#servicios">Servicios</a>
 <a href="#contacto">Contacto</a>
+        <button type="button" class="btn primary" id="cm-admin-button" hidden>🔒 Administración</button>
 </div>
 </nav>
 </header>
@@ -410,9 +428,9 @@
 })();
 </script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-lite.js";
-const app=initializeApp({"apiKey": "AIzaSyDJRIAucErYxgWgfP6RPwXIvLbJSRZFVWU", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"});
+const app=getApps().length?getApp():initializeApp({"apiKey": "AIzaSyDJRIAucErYxgWgfP6RPwXIvLbJSRZFVWU", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"});
 const ref=doc(getFirestore(app),'public','site');
 const safeURL=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const safeImage=v=>typeof v==='string'&&/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<=220000?v:safeURL(v);
@@ -457,6 +475,41 @@ group('cm-services','Servicios y tarifas',d.services,item=>{const c=make('articl
   finally{button.disabled=false;button.textContent='Enviar solicitud';form.removeAttribute('aria-busy');}
  });
 })();
+</script>
+<dialog id="cm-admin-dialog" aria-labelledby="cm-admin-title">
+  <div class="cm-admin-top"><h2 id="cm-admin-title">CM Music Kingdom · Administración <small style="font-size:11px;opacity:.7">V4</small></h2><button type="button" class="btn" id="cm-admin-close">Vista pública ×</button></div>
+  <div id="cm-admin-login"><p>Acceso exclusivo para el administrador de CM Music Kingdom.</p><button type="button" id="cm-admin-google" class="btn primary" disabled>Entrar con Google</button></div>
+  <p id="cm-admin-status" role="status" aria-live="polite">Comprobando sesión…</p>
+  <div id="cm-admin-panel" hidden>
+    <div id="cm-admin-tools"><button type="button" class="btn primary" id="cm-admin-stats">Estadísticas</button><button type="button" class="btn" id="cm-admin-edit">Editar contenido</button><a class="btn" href="https://formspree.io/forms" target="_blank" rel="noopener noreferrer">Solicitudes ↗</a><a class="btn" id="cm-admin-separate" href="./admin.html">Abrir por separado</a><button type="button" class="btn" id="cm-admin-out">Cerrar sesión</button></div>
+    <iframe id="cm-admin-frame" title="Panel privado de CM Music Kingdom" src="about:blank"></iframe>
+  </div>
+</dialog>
+<script type="module">
+import {getApps,getApp,initializeApp as initAdminApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onIdTokenChanged,setPersistence,browserSessionPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+const $=id=>document.getElementById('cm-admin-'+id), dialog=$('dialog'), frame=$('frame'), owner='cmmusickingdom@gmail.com';
+let auth, permitted=false, tab=null, serial=0, opening=location.hash==='#admin';
+function status(s){$('status').textContent=s;}
+function removeHash(){if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search);}
+function leaveEdit(){return tab!=='editor'||confirm('Si tienes cambios sin publicar en el editor, guárdalos antes de salir. ¿Continuar?');}
+function unload(){frame.src='about:blank';tab=null;}
+function choose(next){if(!permitted||!dialog.open||tab===next||!leaveEdit())return;tab=next;const path=next==='editor'?'./editor.html?v=4':'./admin.html?v=4';frame.src=path;$('separate').href=path;$('stats').classList.toggle('primary',next==='stats');$('edit').classList.toggle('primary',next==='editor');}
+function open(){if(!dialog.open)dialog.showModal();if(permitted&&!tab)choose('stats');}
+function close(force=false){if(!force&&!leaveEdit())return;unload();if(dialog.open)dialog.close();removeHash();opening=false;}
+function locked(){permitted=false;$('button').hidden=true;$('panel').hidden=true;$('login').hidden=false;unload();}
+$('button').onclick=open;$('close').onclick=()=>close();$('stats').onclick=()=>choose('stats');$('edit').onclick=()=>choose('editor');
+$('separate').onclick=e=>{if(!leaveEdit())e.preventDefault();};
+dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+window.addEventListener('hashchange',()=>{if(location.hash==='#admin'){opening=true;open();}});
+if(opening)open();
+frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(!d||!tab)return;const path=frame.contentWindow.location.pathname;if(!/\/(admin|editor)\.html$/.test(path))return;for(const a of d.querySelectorAll('header a[href]')){const href=a.getAttribute('href');if(['./','./admin.html','./editor.html','./?v=4#admin'].includes(href))a.hidden=true;}const out=d.getElementById('signout');if(out)out.hidden=true; }catch(e){}});
+try{
+  auth=getAuth(getApps().length?getApp():initAdminApp({"apiKey": "AIzaSyDJRIAucErYxgWgfP6RPwXIvLbJSRZFVWU", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"}));await setPersistence(auth,browserSessionPersistence);$('google').disabled=false;
+  $('google').onclick=async()=>{try{$('google').disabled=true;status('Conectando con Google…');const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account',login_hint:owner});await signInWithPopup(auth,provider);}catch(e){status('No se pudo iniciar sesión: '+(e.code||e.message));}finally{$('google').disabled=false;}};
+  $('out').onclick=async()=>{if(!leaveEdit())return;try{unload();await signOut(auth);locked();close(true);status('Sesión cerrada.');}catch(e){status('No se pudo cerrar la sesión. Vuelve a intentarlo.');}};
+  onIdTokenChanged(auth,async user=>{const gen=++serial;if(!user){locked();status('Inicia sesión con tu cuenta de Google.');return;}try{const result=await user.getIdTokenResult();if(gen!==serial)return;if(user.email!==owner||!user.emailVerified||result.signInProvider!=='google.com'){locked();await signOut(auth);status('Esta cuenta no está autorizada.');return;}permitted=true;$('button').hidden=false;$('login').hidden=true;$('panel').hidden=false;status('Sesión de administrador verificada. Las estadísticas pueden solicitar autorización adicional de Google.');if(dialog.open&&!tab)choose('stats');}catch(e){if(gen===serial){locked();status('No se pudo verificar tu sesión.');}}});
+}catch(e){locked();status('No se pudo inicializar la sesión. Puedes usar el acceso administrativo habitual.');}
 </script>
 </body>
 </html>
