@@ -128,6 +128,9 @@
 @media(max-width:600px){#cm-admin-dialog{width:calc(100% - 12px);max-height:96vh}#cm-admin-dialog .cm-admin-top{padding:10px}#cm-admin-frame{height:62vh;height:62dvh}}
 </style>
 <meta name="cm-release" content="V4">
+<style>
+#cm-project-form{display:grid;gap:14px;margin-top:12px}#cm-project-form label{display:block;font-weight:700;color:var(--gold2);margin-bottom:6px;font-size:14px}#cm-project-form input:not([type=hidden]),#cm-project-form select,#cm-project-form textarea{width:100%;min-width:0;background:#100f0d;color:var(--ink);border:1px solid #615039;border-radius:10px;padding:12px;font:inherit;color-scheme:dark}#cm-project-form textarea{resize:vertical}#cm-project-form button{font:inherit;font-weight:800;cursor:pointer}#cm-project-form button:disabled{opacity:.6;cursor:wait}#cm-project-status:empty{display:none}#cm-project-status[data-state=success]{color:#a9e3b7}#cm-project-status[data-state=error]{color:#ffc1b9}.cm-project-grid{align-items:start}.cm-upload-box{border:1px dashed var(--gold);border-radius:14px;padding:22px;display:grid;gap:8px;text-align:center;color:var(--gold2);margin:18px 0}.cm-upload-card li{margin:10px 0;color:var(--muted)}#cm-projects-host{padding:24px}#cm-projects-host .buttons{flex-wrap:wrap}
+</style>
 </head>
 <body>
 <header>
@@ -141,7 +144,8 @@
 <a href="#videos">Videos</a>
 <a href="#artista">Artista</a>
 <a href="#servicios">Servicios</a>
-<a href="#contacto">Contacto</a>
+<a href="#proyectos">Enviar proyecto</a>
+        <a href="#contacto">Contacto</a>
         <button type="button" class="btn primary" id="cm-admin-button" hidden>🔒 Administración</button>
 </div>
 </nav>
@@ -296,6 +300,25 @@
 </div>
 </div>
 </section>
+<section id="proyectos">
+<div class="wrap">
+<div class="section-head"><div><p class="eyebrow">07 / Project Upload Center</p><h2>Envía tu proyecto musical</h2></div></div>
+<div class="grid-two cm-project-grid">
+<div class="card"><h3>Paso 1 · Datos del proyecto</h3><p>Envíanos los detalles de tu canción para preparar la mezcla o el mastering. Usa el mismo nombre artístico, título y correo al subir tus archivos.</p>
+<form id="cm-project-form" action="https://formspree.io/f/mrpkgdoa" method="POST">
+<input type="hidden" name="_subject" value="Nuevo proyecto musical — CM Music Kingdom">
+<input type="hidden" name="tipo" value="Proyecto musical">
+<div><label for="project-name">Nombre artístico *</label><input id="project-name" name="name" autocomplete="name" maxlength="120" required></div>
+<div><label for="project-email">Correo electrónico *</label><input id="project-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+<div><label for="project-title">Título de la canción *</label><input id="project-title" name="song_title" maxlength="160" required></div>
+<div><label for="project-service">Servicio solicitado *</label><select id="project-service" name="service" required><option value="" selected disabled>Selecciona un servicio</option><option>Mezcla vocal</option><option>Mezcla completa de stems</option><option>Mastering</option><option>Mezcla y mastering</option><option>Edición y afinación de audio</option></select></div>
+<div class="grid-two"><div><label for="project-bpm">Tempo (BPM)</label><input id="project-bpm" name="bpm" inputmode="decimal" maxlength="20" placeholder="Ej. 95"></div><div><label for="project-key">Tonalidad (Key)</label><input id="project-key" name="key" maxlength="50" placeholder="Ej. A minor"></div></div>
+<div><label for="project-notes">Instrucciones para el ingeniero</label><textarea id="project-notes" name="message" maxlength="4000" rows="4" placeholder="Referencias, efectos deseados y detalles del sonido"></textarea></div>
+<div class="cm-honey" aria-hidden="true"><label for="project-gotcha">Dejar vacío</label><input id="project-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+<p class="note">* Campos obligatorios. Los datos se envían mediante Formspree para responder a tu solicitud. No incluyas contraseñas ni datos de pago.</p>
+<button class="btn primary" id="cm-project-submit" type="submit">Enviar datos del proyecto</button><p id="cm-project-status" role="status" aria-live="polite"></p></form></div>
+<div class="card cm-upload-card"><p class="eyebrow">Transferencia privada</p><h3>Paso 2 · Subir archivos</h3><p>Envía tus archivos directamente mediante nuestra solicitud privada de Dropbox. No necesitas una cuenta de Dropbox.</p><div class="cm-upload-box"><span aria-hidden="true" style="font-size:38px">⇧</span><strong>STEMS · WAV · MP3 · ZIP · RAR</strong><span class="note">Comprime las carpetas completas en ZIP o RAR.</span></div><h3>Prepara tu sesión</h3><ul><li>Para mezcla: exporta las pistas desde el mismo punto de inicio, preferiblemente WAV de 24 bits, sin clipping.</li><li>Para mastering: envía la mezcla estéreo WAV sin limitación excesiva.</li><li>Incluye una referencia y los efectos creativos que desees conservar.</li><li>Nombra el archivo Artista - Título.zip. Usa el mismo correo y nombre del paso 1.</li></ul><p class="note">Capacidad gratuita compartida de Dropbox: 2 GB en total, sujeta al espacio libre y a los límites del servicio. Si tu proyecto supera el espacio disponible, contáctanos antes de enviarlo.</p><a id="cm-project-upload" class="btn primary" href="https://www.dropbox.com/request/x3bdpkkdjhuzg0en3xwl" target="_blank" rel="noopener noreferrer">Abrir Dropbox y subir archivos ↗</a><p class="note">Se abre Dropbox en otra pestaña. El envío de datos y la carga de archivos son dos pasos independientes: completa ambos y espera la confirmación de Dropbox. Solo envía material que tengas autorización para compartir. <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener noreferrer">Privacidad de Dropbox</a>.</p></div>
+</div></div></section>
 </main>
 <footer>
 <div class="wrap foot">
@@ -477,7 +500,7 @@ group('cm-services','Servicios y tarifas',d.services,item=>{const c=make('articl
 })();
 </script>
 <dialog id="cm-admin-dialog" aria-labelledby="cm-admin-title">
-<div class="cm-admin-top"><div><small>CM MUSIC KINGDOM · V5</small><h2 id="cm-admin-title">Centro de administración</h2></div><button class="btn" id="cm-admin-close" type="button">Vista pública ×</button></div>
+<div class="cm-admin-top"><div><small>CM MUSIC KINGDOM · V6</small><h2 id="cm-admin-title">Centro de administración</h2></div><button class="btn" id="cm-admin-close" type="button">Vista pública ×</button></div>
 <div id="cm-admin-login"><p>Acceso exclusivo para el administrador de CM Music Kingdom.</p><button class="btn primary" disabled id="cm-admin-google" type="button">Entrar con Google</button></div>
 <p id="cm-admin-status" role="status" aria-live="polite">Comprobando sesión…</p>
 <div id="cm-admin-panel" hidden><div class="cm-admin-layout"><nav id="cm-admin-tools" aria-label="Herramientas administrativas">
@@ -488,8 +511,9 @@ group('cm-services','Servicios y tarifas',d.services,item=>{const c=make('articl
 <button type="button" class="btn" data-cm-tab="videos">▶ Videos musicales</button>
 <button type="button" class="btn" data-cm-tab="services">💼 Servicios y precios</button>
 <button type="button" class="btn" data-cm-tab="inbox">✉ Solicitudes de clientes</button>
+<button class="btn" data-cm-tab="projects" type="button">📁 Proyectos recibidos</button>
 <button type="button" class="btn" id="cm-admin-out">Cerrar sesión</button>
-</nav><div class="cm-admin-content"><div id="cm-stats-host"></div><div id="cm-editor-host" hidden></div><div id="cm-inbox-host" hidden><h2>Solicitudes de clientes</h2><p>Consulta los mensajes recibidos por el formulario. Formspree protege la bandeja con su propio inicio de sesión; el plan gratuito no proporciona acceso directo por API.</p><a class="btn primary" href="https://formspree.io/forms" target="_blank" rel="noopener noreferrer">Abrir bandeja privada de Formspree ↗</a><p class="note">Se abre en otra pestaña para conservar tu panel y tus cambios.</p></div></div></div></div>
+</nav><div class="cm-admin-content"><div id="cm-stats-host"></div><div id="cm-editor-host" hidden></div><div id="cm-inbox-host" hidden><h2>Solicitudes de clientes</h2><p>Consulta los mensajes recibidos por el formulario. Formspree protege la bandeja con su propio inicio de sesión; el plan gratuito no proporciona acceso directo por API.</p><a class="btn primary" href="https://formspree.io/forms" target="_blank" rel="noopener noreferrer">Abrir bandeja privada de Formspree ↗</a><p class="note">Se abre en otra pestaña para conservar tu panel y tus cambios.</p></div><div id="cm-projects-host" hidden><h2>Proyectos recibidos</h2><p>Consulta y descarga los archivos que tus clientes hayan subido mediante Dropbox. El enlace abre tu cuenta privada; no se exponen archivos en la página pública.</p><div class="buttons"><a class="btn primary" href="https://www.dropbox.com/home" target="_blank" rel="noopener noreferrer">Abrir mis archivos de Dropbox ↗</a><a class="btn" href="https://www.dropbox.com/requests" target="_blank" rel="noopener noreferrer">Administrar solicitudes ↗</a><a class="btn" href="https://formspree.io/forms" target="_blank" rel="noopener noreferrer">Ver datos de proyectos ↗</a></div><p class="note">Busca la carpeta de destino que configuraste al crear la solicitud. Identifica cada proyecto por artista, título y correo. El plan gratuito no permite almacenar todos los archivos indefinidamente: descarga y verifica una copia local antes de liberar espacio.</p></div></div></div></div>
 </dialog>
 <script type="module">/* V5 replacement below */</script>
 <style>
@@ -593,7 +617,7 @@ const stats=document.getElementById('cm-stats-host'), editor=document.getElement
 const tabs=[...document.querySelectorAll('[data-cm-tab]')];
 function status(s){$('status').textContent=s;}
 function removeHash(){if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search);}
-function choose(next){if(!permitted)return;current=next;stats.hidden=next!=='stats';inbox.hidden=next!=='inbox';editor.hidden=['stats','inbox'].includes(next);for(const card of editor.shadowRoot.querySelectorAll('[data-editor-section]'))card.hidden=card.dataset.editorSection!==next;for(const b of tabs){const active=b.dataset.cmTab===next;b.classList.toggle('primary',active);b.setAttribute('aria-pressed',String(active));} }
+function choose(next){if(!permitted)return;current=next;stats.hidden=next!=='stats';inbox.hidden=next!=='inbox';document.getElementById('cm-projects-host').hidden=next!=='projects';editor.hidden=['stats','inbox','projects'].includes(next);for(const card of editor.shadowRoot.querySelectorAll('[data-editor-section]'))card.hidden=card.dataset.editorSection!==next;for(const b of tabs){const active=b.dataset.cmTab===next;b.classList.toggle('primary',active);b.setAttribute('aria-pressed',String(active));} }
 function open(){if(!dialog.open)dialog.showModal();if(permitted)choose(current);}
 function close(){if(dialog.open)dialog.close();removeHash();if(window.cmV5Published&&!window.cmV5EditorDirty?.()){location.reload();}}
 function lock(){window.cmV5Owner=false;permitted=false;$('button').hidden=true;$('panel').hidden=true;$('login').hidden=false;window.dispatchEvent(new Event('cm-v5-lock'));}
@@ -602,7 +626,13 @@ dialog.addEventListener('cancel',e=>{e.preventDefault();close();});window.addEve
 try{auth=getAuth(getApps().length?getApp():initializeApp({"apiKey": "AIzaSyDJRIAucErYxgWgfP6RPwXIvLbJSRZFVWU", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"}));await setPersistence(auth,browserSessionPersistence);$('google').disabled=false;
 $('google').onclick=async()=>{try{$('google').disabled=true;status('Conectando con Google…');const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account',login_hint:owner});await signInWithPopup(auth,provider);}catch(e){status('No se pudo iniciar sesión: '+(e.code||e.message));}finally{$('google').disabled=false;}};
 $('out').onclick=async()=>{if(window.cmV5EditorDirty?.()&&!confirm('¿Cerrar sesión y descartar cambios sin publicar?'))return;try{await signOut(auth);lock();close();status('Sesión cerrada.');}catch(e){status('No se pudo cerrar la sesión.');}};
-onIdTokenChanged(auth,async user=>{const gen=++serial;if(!user){lock();status('Inicia sesión con tu cuenta de Google.');return;}try{const result=await user.getIdTokenResult();if(gen!==serial)return;if(user.email!==owner||!user.emailVerified||result.signInProvider!=='google.com'){lock();await signOut(auth);status('Esta cuenta no está autorizada.');return;}window.cmV5Owner=true;permitted=true;$('button').hidden=false;$('login').hidden=true;$('panel').hidden=false;status('Administrador verificado · V5');choose(current);}catch(e){if(gen===serial){lock();status('No se pudo verificar tu sesión.');}}});}catch(e){lock();status('No se pudo iniciar Firebase: '+(e.code||e.message));}
+onIdTokenChanged(auth,async user=>{const gen=++serial;if(!user){lock();status('Inicia sesión con tu cuenta de Google.');return;}try{const result=await user.getIdTokenResult();if(gen!==serial)return;if(user.email!==owner||!user.emailVerified||result.signInProvider!=='google.com'){lock();await signOut(auth);status('Esta cuenta no está autorizada.');return;}window.cmV5Owner=true;permitted=true;$('button').hidden=false;$('login').hidden=true;$('panel').hidden=false;status('Administrador verificado · V6');choose(current);}catch(e){if(gen===serial){lock();status('No se pudo verificar tu sesión.');}}});}catch(e){lock();status('No se pudo iniciar Firebase: '+(e.code||e.message));}
 
-</script></body>
+</script><script>
+(()=>{const form=document.getElementById('cm-project-form'),button=document.getElementById('cm-project-submit'),status=document.getElementById('cm-project-status');
+function show(message,state){status.textContent=message;status.dataset.state=state;}
+form.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled)return;button.disabled=true;button.textContent='Enviando…';show('Enviando datos…','pending');try{const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(r.ok){show('¡Datos enviados! Ahora completa el paso 2: sube los archivos en Dropbox.','success');form.reset();if(window['ga-disable-G-7ENPF9NJZ1']===false&&typeof window.gtag==='function')window.gtag('event','generate_lead',{method:'project_form'});}else{show('No se confirmó el envío de datos. Intenta nuevamente o contáctanos por correo.','error');}}catch(e){show('No se confirmó el envío. Comprueba tu conexión.','error');}finally{button.disabled=false;button.textContent='Enviar datos del proyecto';}});
+})();
+</script>
+</body>
 </html>
