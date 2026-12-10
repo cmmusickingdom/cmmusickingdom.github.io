@@ -615,7 +615,7 @@ body>header{position:sticky;top:0;z-index:20}
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-lite.js";
-const app=getApps().length?getApp():initializeApp({"apiKey": "AIzaSyDJRIAucErYxgWgfP6RPwXIvLbJSRZFVWU", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"});
+const app=getApps().length?getApp():initializeApp({"apiKey": "AIzaSyAaVlM2bqtXZHHyGagBDtnQ0bZ9cgdB3vA", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"});
 const ref=doc(getFirestore(app),'public','site');
 const safeURL=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const safeImage=v=>typeof v==='string'&&/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<=220000?v:safeURL(v);
@@ -763,7 +763,7 @@ $('refresh').addEventListener('click',refresh);$('period').addEventListener('cha
 
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-lite.js";
-const app=getApps().length?getApp():initializeApp({"apiKey": "AIzaSyDJRIAucErYxgWgfP6RPwXIvLbJSRZFVWU", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"});
+const app=getApps().length?getApp():initializeApp({"apiKey": "AIzaSyAaVlM2bqtXZHHyGagBDtnQ0bZ9cgdB3vA", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"});
 const ref=doc(getFirestore(app),'public','site');
 const safeURL=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const safeImage=v=>typeof v==='string'&&/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<=220000?v:safeURL(v);
@@ -803,7 +803,7 @@ function close(){if(dialog.open)dialog.close();removeHash();if(window.cmV5Publis
 function lock(){window.cmV5Owner=false;permitted=false;$('button').hidden=true;$('panel').hidden=true;$('login').hidden=false;window.dispatchEvent(new Event('cm-v5-lock'));}
 $('button').onclick=open;$('close').onclick=close;for(const b of tabs)b.onclick=()=>choose(b.dataset.cmTab);
 dialog.addEventListener('cancel',e=>{e.preventDefault();close();});window.addEventListener('hashchange',()=>{if(location.hash==='#admin')open();});if(location.hash==='#admin')open();
-try{auth=getAuth(getApps().length?getApp():initializeApp({"apiKey": "AIzaSyDJRIAucErYxgWgfP6RPwXIvLbJSRZFVWU", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"}));await setPersistence(auth,browserSessionPersistence);$('google').disabled=false;
+try{auth=getAuth(getApps().length?getApp():initializeApp({"apiKey": "AIzaSyAaVlM2bqtXZHHyGagBDtnQ0bZ9cgdB3vA", "authDomain": "high-transit-517023-u9.firebaseapp.com", "projectId": "high-transit-517023-u9", "storageBucket": "high-transit-517023-u9.firebasestorage.app", "messagingSenderId": "8711243681", "appId": "1:8711243681:web:2bf4f3733143f518b32de0"}));await setPersistence(auth,browserSessionPersistence);$('google').disabled=false;
 $('google').onclick=async()=>{try{$('google').disabled=true;status('Conectando con Google…');const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account',login_hint:owner});await signInWithPopup(auth,provider);}catch(e){status('No se pudo iniciar sesión: '+(e.code||e.message));}finally{$('google').disabled=false;}};
 $('out').onclick=async()=>{if(window.cmV5EditorDirty?.()&&!confirm('¿Cerrar sesión y descartar cambios sin publicar?'))return;try{await signOut(auth);lock();close();status('Sesión cerrada.');}catch(e){status('No se pudo cerrar la sesión.');}};
 onIdTokenChanged(auth,async user=>{const gen=++serial;if(!user){lock();status('Inicia sesión con tu cuenta de Google.');return;}try{const result=await user.getIdTokenResult();if(gen!==serial)return;if(user.email!==owner||!user.emailVerified||result.signInProvider!=='google.com'){lock();await signOut(auth);status('Esta cuenta no está autorizada.');return;}window.cmV5Owner=true;permitted=true;$('button').hidden=false;$('login').hidden=true;$('panel').hidden=false;status('Administrador verificado · V10 Navidad');choose(current);}catch(e){if(gen===serial){lock();status('No se pudo verificar tu sesión.');}}});}catch(e){lock();status('No se pudo iniciar Firebase: '+(e.code||e.message));}
@@ -818,7 +818,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled)r
 import {getApps,getApp,initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getFirestore,doc,collection,getDocFromServer,getDocsFromServer,query,orderBy,limit,writeBatch,Timestamp,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import {getAuth} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-const cfg = {"apiKey":"AIzaSyDJRIAucErYxgWgfP6RPwXIvLbJSRZFVWU","authDomain":"high-transit-517023-u9.firebaseapp.com","projectId":"high-transit-517023-u9","storageBucket":"high-transit-517023-u9.firebasestorage.app","messagingSenderId":"8711243681","appId":"1:8711243681:web:2bf4f3733143f518b32de0"};
+const cfg = {"apiKey":"AIzaSyAaVlM2bqtXZHHyGagBDtnQ0bZ9cgdB3vA","authDomain":"high-transit-517023-u9.firebaseapp.com","projectId":"high-transit-517023-u9","storageBucket":"high-transit-517023-u9.firebasestorage.app","messagingSenderId":"8711243681","appId":"1:8711243681:web:2bf4f3733143f518b32de0"};
 const app=getApps().length?getApp():initializeApp(cfg),db=getFirestore(app),auth=getAuth(app);
 const by=id=>document.getElementById(id),owner='cmmusickingdom@gmail.com',form=by('cm-invite-admin-form'),result=by('cm-invite-admin-result'),list=by('cm-invite-admin-list'),status=by('cm-invite-admin-status');
 const base='https://cmmusickingdom.github.io/';
